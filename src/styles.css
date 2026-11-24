@@ -30,6 +30,8 @@
  */
 
 @theme inline {
+  --font-sans: 'Manrope', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +75,26 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.4rem;
+  --background: oklch(0.17 0.023 265);
+  --foreground: oklch(0.985 0.004 250);
+  --card: oklch(0.218 0.033 265);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.765 0.132 91);
+  --primary-foreground: oklch(0.18 0.021 265);
+  --secondary: oklch(0.25 0.025 265);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.23 0.028 265);
+  --muted-foreground: oklch(0.69 0.018 260);
+  --accent: oklch(0.29 0.026 265);
+  --accent-foreground: var(--foreground);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.36 0.019 265 / 0.55);
+  --input: var(--border);
+  --ring: var(--primary);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -151,5 +153,42 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
   }
 }
+
+.brand { font-family: var(--font-display); font-size: 30px; font-weight: 600; }
+.site-header { height: 88px; border-bottom: 1px solid var(--border); display: flex; align-items: center; position: relative; z-index: 20; background: var(--background); }
+.shell { width: min(1280px, calc(100% - 96px)); margin: 0 auto; }
+.nav-link { color: var(--muted-foreground); font-size: 13px; transition: color .2s; }
+.nav-link:hover, .nav-link.active { color: var(--foreground); }
+.hero { position: relative; min-height: 640px; height: min(740px, calc(100svh - 130px)); isolation: isolate; display: flex; align-items: center; }
+.hero-image { position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in oklch, var(--background) 95%, transparent) 0%, color-mix(in oklch, var(--background) 70%, transparent) 36%, transparent 77%), linear-gradient(0deg,var(--background),transparent 23%); }
+.eyebrow { color: var(--primary); font-size: 10px; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; }
+.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: 76px; line-height: 1.04; max-width: 620px; margin-top: 27px; }
+.hero h1 em { color: var(--primary); font-weight: 400; }
+.hero-description { color: color-mix(in oklch, var(--foreground) 72%, transparent); font-size: 14px; line-height: 1.9; max-width: 410px; margin: 24px 0 30px; }
+.hero-caption { position: absolute; right: 48px; bottom: 46px; text-align: right; font-size: 11px; color: var(--foreground); }
+.section-heading { font: 400 43px/1.15 var(--font-display); }
+.inspiration { padding: 54px 0 60px; }
+.concept-card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--card); transition: transform .25s, border-color .25s; }
+.concept-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+.concept-card img { width:100%; aspect-ratio: 1.8; object-fit: cover; }
+.steps-band { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 65px 0; background: color-mix(in oklch,var(--card) 45%,var(--background)); }
+.page-section { padding: 54px 0 80px; }
+.field-label { display:block; font-size:12px; color:var(--foreground); margin-bottom:10px; }
+.field { display:block; width:100%; background:var(--card); border:1px solid var(--input); border-radius:5px; padding:12px 14px; color:var(--foreground); outline:none; font-size:14px; }
+.field:focus { border-color:var(--primary); }
+.choice { min-height:76px; border:1px solid var(--border); background:var(--card); border-radius:5px; white-space:normal; padding:16px; justify-content:flex-start; text-align:left; }
+.choice[data-selected=true] { border-color:var(--primary); background:color-mix(in oklch,var(--primary) 8%,var(--card)); color:var(--primary); }
+.swatch { height:32px; width:32px; border-radius:50%; border:1px solid var(--border); background:var(--swatch); }
+.google-sign-in { background:oklch(.185 .002 260); border:1px solid oklch(.65 .008 130); color:oklch(.91 .002 260); }
+.google-sign-in:hover { background:var(--accent); }
+.auth-layout { max-width:440px; margin:75px auto; padding:0 24px; }
+.studio-image { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:6px; }
+.generation-icon { animation:spin 4s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@media(max-width:767px) { .shell { width:calc(100% - 40px); } .site-header { height:72px; } .hero { min-height:600px; height:calc(100svh - 115px); max-height:740px; } .hero h1 { font-size:53px; max-width:360px; } .hero::after { background:linear-gradient(90deg,color-mix(in oklch,var(--background) 90%,transparent),color-mix(in oklch,var(--background) 40%,transparent)),linear-gradient(0deg,var(--background),transparent 30%); } .hero-caption { right:20px; bottom:25px; } .section-heading { font-size:35px; } .inspiration { padding-top:35px; } .page-section { padding-top:35px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }

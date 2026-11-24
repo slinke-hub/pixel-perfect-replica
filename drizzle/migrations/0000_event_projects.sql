@@ -1,0 +1,17 @@
+CREATE TABLE public.profiles (id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE, display_name text NOT NULL DEFAULT '');
+GRANT SELECT, UPDATE ON public.profiles TO authenticated;
+GRANT ALL ON public.profiles TO service_role;
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read own profile" ON public.profiles FOR SELECT TO authenticated USING (auth.uid() = id);
+CREATE POLICY "Update own profile" ON public.profiles FOR UPDATE TO authenticated USING (auth.uid() = id) WITH CHECK (auth.uid() = id);
+CREATE FUNCTION public.create_event_profile() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$ BEGIN INSERT INTO public.profiles(id, display_name) VALUES (NEW.id, COALESCE(NEW.raw_user_meta_data->>'display_name', NEW.raw_user_meta_data->>'full_name', '')); RETURN NEW; END; $$;
+CREATE TRIGGER event_profile_signup AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.create_event_profile();
+CREATE TABLE public.event_projects (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid, title text NOT NULL, event_type text NOT NULL, guests integer NOT NULL DEFAULT 20, venue text NOT NULL DEFAULT 'Outdoor Backyard/Garden', lighting text NOT NULL DEFAULT 'Golden Hour/Sunset', vibe text NOT NULL DEFAULT '', palette jsonb NOT NULL DEFAULT '[]', budget numeric NOT NULL DEFAULT 5000, currency text NOT NULL DEFAULT 'SAR', venue_photo text, concepts jsonb NOT NULL DEFAULT '[]', checked jsonb NOT NULL DEFAULT '{}', is_sample boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_projects TO authenticated;
+GRANT ALL ON public.event_projects TO service_role;
+ALTER TABLE public.event_projects ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read own and sample designs" ON public.event_projects FOR SELECT TO authenticated USING (user_id = auth.uid() OR is_sample = true);
+CREATE POLICY "Create own designs" ON public.event_projects FOR INSERT TO authenticated WITH CHECK (user_id = auth.uid() AND NOT is_sample);
+CREATE POLICY "Update own designs" ON public.event_projects FOR UPDATE TO authenticated USING (user_id = auth.uid() AND NOT is_sample) WITH CHECK (user_id = auth.uid() AND NOT is_sample);
+CREATE POLICY "Delete own designs" ON public.event_projects FOR DELETE TO authenticated USING (user_id = auth.uid() AND NOT is_sample);
+INSERT INTO public.event_projects(id,title,event_type,guests,venue,budget,currency,is_sample) VALUES ('11111111-1111-4111-8111-111111111111','An evening to remember','Engagement/Wedding',80,'Hotel Ballroom',18000,'SAR',true),('22222222-2222-4222-8222-222222222222','A birthday in bloom','Birthday',24,'Outdoor Backyard/Garden',6500,'SAR',true);

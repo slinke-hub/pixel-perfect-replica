@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep public discovery, inspiration and auth at top-level routes; private event pages live in the authenticated layout so saved designs cannot be opened anonymously.
+- Use authenticated server functions and the Lovable AI gateway for concept generation; generate each preview separately so saved concepts survive a later rendering failure.
+- Persist projects and checklist selections in Cloud, with owner-scoped policies; keep venue and preview media private under user-id storage paths.
+- Validate intake and generated concepts with the shared event schemas so currency, palette and concept contracts remain consistent.

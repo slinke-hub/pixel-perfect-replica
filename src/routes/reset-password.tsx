@@ -1,0 +1,7 @@
+import { createFileRoute,useNavigate } from '@tanstack/react-router';
+import { useEffect,useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+import { meta } from '@/features/events/model';
+export const Route=createFileRoute('/reset-password')({head:()=>meta('Reset password','Securely reset your WAHAJ account password.'),component:Reset});
+function Reset(){const [recovery,setRecovery]=useState(false);const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const navigate=useNavigate();useEffect(()=>{setRecovery(window.location.hash.includes('type=recovery'));},[]);async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);const password=String(new FormData(e.currentTarget).get('password'));const {error}=await supabase.auth.updateUser({password});setBusy(false);if(error)setMessage(error.message);else navigate({to:'/dashboard'});}return <main className="auth-layout"><h1 className="section-heading">A fresh start.</h1>{recovery?<form onSubmit={submit} className="mt-8 space-y-5"><label className="field-label">New password<input required minLength={8} type="password" autoComplete="new-password" name="password" className="field mt-3"/></label><Button disabled={busy}>Save new password</Button><p role="status">{message}</p></form>:<p className="text-muted-foreground mt-6">Open the password reset link in your email to continue.</p>}</main>}
