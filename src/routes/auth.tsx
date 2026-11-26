@@ -7,7 +7,7 @@ import { lovable } from '@/integrations/lovable';
 import { useAccount } from '@/features/events/auth-context';
 import { meta } from '@/features/events/model';
 import { oauthReturnPath } from '@/lib/oauth-return-path';
-export const Route=createFileRoute('/auth')({validateSearch:(s:Record<string,unknown>)=>({next:typeof s['next']==='string'?oauthReturnPath(s['next']):undefined}),head:()=>meta('Welcome','Sign in to WAHAJ to save and create your personal event designs.'),component:Auth});
+export const Route=createFileRoute('/auth')({validateSearch:(s:Record<string,unknown>):{next?:string}=>(typeof s['next']==='string'?{next:oauthReturnPath(s['next'])}:{}),head:()=>meta('Welcome','Sign in to WAHAJ to save and create your personal event designs.'),component:Auth});
 function Auth(){const {next:searchNext}=Route.useSearch();const [mode,setMode]=useState<'signin'|'signup'|'forgot'>('signin');const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');const navigate=useNavigate();const {user}=useAccount();
 function resolveNext(){const raw=searchNext ?? sessionStorage.getItem('wahaj-next');const safe=oauthReturnPath(raw);return safe!=='/'?safe:'/dashboard';}
 function destination(){const target=resolveNext();sessionStorage.removeItem('wahaj-next');if(target.startsWith('/.lovable/')){window.location.assign(target);}else{navigate({href:target});}}
