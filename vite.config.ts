@@ -10,6 +10,18 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 
+import { normalize } from "node:path";
+
+const mcp = mcpPlugin();
+// Vite gives plugins forward slashes. The MCP plugin compares root with
+// native path.resolve() output. Let it check containment in native format.
+const resolved = mcp.configResolved;
+if (process.platform === "win32" && typeof resolved === "function") {
+  mcp.configResolved = function (config) {
+    return resolved.call(this, { ...config, root: normalize(config.root) });
+  };
+}
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
@@ -17,6 +29,6 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
-    plugins: [mcpPlugin()],
+    plugins: [mcp],
   },
 });

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Romantic garden dinner illustration</title>
+  <desc id="desc">A soft garden scene with a long dinner table, floral arch and string lights.</desc>
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#dfb9a8"/><stop offset=".58" stop-color="#f2dfc9"/><stop offset="1" stop-color="#7b8a6f"/></linearGradient>
+    <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#fff8ed"/><stop offset="1" stop-color="#decabd"/></linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#dusk)"/><circle cx="940" cy="150" r="76" fill="#f7e8c8" opacity=".82"/>
+  <path d="M0 430c150-95 230-70 365 0s270 82 410 0 265-86 425 2v328H0Z" fill="#71866e"/>
+  <path d="M120 492V245c0-172 254-172 254 0v247M826 492V245c0-172 254-172 254 0v247" fill="none" stroke="#f7eee1" stroke-opacity=".9" stroke-width="24"/>
+  <path d="M132 306c45-72 63-138 114-169m-86 246c64-67 95-145 179-185m-166 250c72-46 107-103 182-128M840 297c41-64 59-126 108-155m-82 233c64-57 95-128 177-169m-164 238c67-42 108-94 183-122" fill="none" stroke="#78896b" stroke-width="16" stroke-linecap="round"/>
+  <g fill="#f7f0df"><circle cx="210" cy="194" r="22"/><circle cx="274" cy="230" r="18"/><circle cx="908" cy="198" r="22"/><circle cx="1000" cy="230" r="18"/></g>
+  <path d="M70 480Q600 410 1130 480" fill="none" stroke="#5b534b" stroke-width="5"/><g fill="#fff0bc"><circle cx="130" cy="466" r="9"/><circle cx="255" cy="452" r="9"/><circle cx="380" cy="444" r="9"/><circle cx="505" cy="440" r="9"/><circle cx="630" cy="440" r="9"/><circle cx="755" cy="444" r="9"/><circle cx="880" cy="452" r="9"/><circle cx="1005" cy="466" r="9"/></g>
+  <path d="M130 535h940l-58 58H188Z" fill="url(#cloth)"/><path d="M220 593v97m760-97v97" stroke="#705c4a" stroke-width="18"/>
+  <g fill="#b88478"><circle cx="320" cy="515" r="22"/><circle cx="600" cy="500" r="26"/><circle cx="880" cy="515" r="22"/></g><g fill="#e9d8c1"><rect x="405" y="513" width="34" height="44" rx="5"/><rect x="755" y="513" width="34" height="44" rx="5"/></g>
+  <path d="M0 690h1200v70H0Z" fill="#425846"/>
+</svg>

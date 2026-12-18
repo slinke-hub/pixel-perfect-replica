@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Candlelit conservatory illustration</title>
+  <desc id="desc">A warm editorial illustration of dinner beneath a glass conservatory roof.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#263b38"/><stop offset="1" stop-color="#a77c61"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#f3dfbb" stop-opacity=".18"/><stop offset="1" stop-color="#f3dfbb" stop-opacity=".03"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffe5a4" stop-opacity=".75"/><stop offset="1" stop-color="#ffe5a4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="760" fill="#d8c5b1"/><rect x="55" y="42" width="1090" height="650" rx="24" fill="url(#sky)"/>
+  <path d="M80 350 600 68l520 282v325H80Z" fill="url(#glass)" stroke="#e6d7be" stroke-opacity=".7" stroke-width="8"/>
+  <path d="M600 72v605M105 350h990M260 260v416m680-416v416M150 322l450-244 450 244" fill="none" stroke="#e8dcc8" stroke-opacity=".58" stroke-width="7"/>
+  <circle cx="600" cy="435" r="230" fill="url(#glow)"/><path d="M0 606h1200v154H0Z" fill="#35453b"/>
+  <path d="M135 598c140-60 255-54 385 0m160 0c115-54 250-58 385 0" fill="none" stroke="#87927a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M190 565h820l-52 45H242Z" fill="#8a6048"/><path d="M260 610v83m680-83v83" stroke="#4e3a32" stroke-width="16"/>
+  <g fill="#f5d895"><path d="M350 520h18v45h-18zM590 508h18v57h-18zM830 520h18v45h-18z"/><path d="m359 510 9 13h-18zM599 496l9 13h-18zM839 508l9 13h-18z"/></g>
+  <g fill="#c98b62"><circle cx="268" cy="523" r="25"/><circle cx="932" cy="523" r="25"/><circle cx="455" cy="533" r="20"/><circle cx="745" cy="533" r="20"/></g>
+  <g fill="#a8b08b"><ellipse cx="250" cy="482" rx="48" ry="14" transform="rotate(-25 250 482)"/><ellipse cx="950" cy="482" rx="48" ry="14" transform="rotate(25 950 482)"/><ellipse cx="450" cy="492" rx="40" ry="12" transform="rotate(-20 450 492)"/><ellipse cx="750" cy="492" rx="40" ry="12" transform="rotate(20 750 492)"/></g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Sage and stone dinner illustration</title>
+  <desc id="desc">A calm modern dinner setting in sage green, warm stone and ivory.</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e8e5d9"/><stop offset="1" stop-color="#c7c8b5"/></linearGradient>
+    <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#9ba48a"/><stop offset="1" stop-color="#707d69"/></linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#wall)"/><path d="M70 70h1060v530H70z" fill="#f1eee4"/><path d="M115 112h970v395H115z" fill="url(#panel)"/>
+  <path d="M600 112v395M115 310h970" stroke="#f2eee4" stroke-opacity=".72" stroke-width="8"/><path d="M245 507V352c0-168 220-168 220 0v155M735 507V352c0-168 220-168 220 0v155" fill="none" stroke="#d9d4c5" stroke-width="18"/>
+  <g fill="#f2eee4"><circle cx="294" cy="279" r="18"/><circle cx="362" cy="252" r="20"/><circle cx="411" cy="303" r="16"/><circle cx="785" cy="286" r="18"/><circle cx="854" cy="256" r="20"/><circle cx="910" cy="304" r="16"/></g>
+  <path d="M0 590h1200v170H0Z" fill="#8a8a79"/><path d="M120 580h960l-58 54H178Z" fill="#eee8d9"/><path d="M230 634v90m740-90v90" stroke="#686a5d" stroke-width="18"/>
+  <path d="M262 566c82-73 140-62 196 0m245 0c74-70 133-62 202 0" fill="none" stroke="#65785d" stroke-width="15" stroke-linecap="round"/><g fill="#d3b884"><circle cx="365" cy="554" r="20"/><circle cx="805" cy="554" r="20"/><circle cx="600" cy="535" r="24"/></g>
+  <g fill="#fff8e9"><path d="M480 535h16v40h-16zm224 0h16v40h-16z"/><path d="m488 525 8 13h-16zm232 0 8 13h-16z"/></g><g fill="#f8f5ec"><ellipse cx="300" cy="595" rx="44" ry="13"/><ellipse cx="600" cy="595" rx="46" ry="14"/><ellipse cx="900" cy="595" rx="44" ry="13"/></g>
+</svg>
