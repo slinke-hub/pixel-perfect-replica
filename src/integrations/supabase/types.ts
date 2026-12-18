@@ -17,8 +17,8 @@ export type Database = {
       event_projects: {
         Row: {
           budget: number
-          checked: Json
-          concepts: Json
+          checked: NonNullable<Json>
+          concepts: NonNullable<Json>
           created_at: string
           currency: string
           event_type: string
@@ -26,17 +26,18 @@ export type Database = {
           id: string
           is_sample: boolean
           lighting: string
-          palette: Json
+          palette: NonNullable<Json>
           title: string
           user_id: string | null
           venue: string
           venue_photo: string | null
           vibe: string
         }
+        ComputedFields: never
         Insert: {
           budget?: number
-          checked?: Json
-          concepts?: Json
+          checked?: NonNullable<Json>
+          concepts?: NonNullable<Json>
           created_at?: string
           currency?: string
           event_type: string
@@ -44,7 +45,7 @@ export type Database = {
           id?: string
           is_sample?: boolean
           lighting?: string
-          palette?: Json
+          palette?: NonNullable<Json>
           title: string
           user_id?: string | null
           venue?: string
@@ -53,8 +54,8 @@ export type Database = {
         }
         Update: {
           budget?: number
-          checked?: Json
-          concepts?: Json
+          checked?: NonNullable<Json>
+          concepts?: NonNullable<Json>
           created_at?: string
           currency?: string
           event_type?: string
@@ -62,7 +63,7 @@ export type Database = {
           id?: string
           is_sample?: boolean
           lighting?: string
-          palette?: Json
+          palette?: NonNullable<Json>
           title?: string
           user_id?: string | null
           venue?: string
@@ -76,6 +77,7 @@ export type Database = {
           display_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           display_name?: string
           id: string
